@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Aim Training</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> 
+</head>
+<body>
+
+  <div id="background"></div>
+
+  <div id="hud">
+    <div class="logo">AIMSAYO</div>
+    <div class="stats">
+      <div>SCORE <span id="score">0</span></div>
+      <div>TIME <span id="time">15</span></div>
+      <div>ACCURACY <span id="accuracy">100</span>%</div>
+      <div>DIFFICULTY <span id="difficultyText">MEDIUM</span></div>
+    </div>
+    <button id="exitBtn" onclick="exitGame()">EXIT TRAINING</button>
+  </div>
+
+  <div id="menu">
+    <div class="title">FUTURE AIM<br>TRAINING</div>
+    <div class="subtitle">ENTER THE SIMULATION</div>
+    <div class="menuButtons">
+      <input type="text" id="playerName" placeholder="ENTER YOUR NAME" maxlength="15" />
+      <button class="menuBtn" onclick="startGame()">START TRAINING</button>
+      <button class="menuBtn" onclick="changeDifficulty()">DIFFICULTY: <span id="menuDifficulty">MEDIUM</span></button>
+    </div>
+    <div class="dev">BALACUIT ROMANES.dev</div>
+  </div>
+
+  <div id="gameArea"></div>
+  <div id="crosshair"></div>
+  <div id="gun"></div>
+  <div id="flash"></div>
+
+  <div id="gameOver">
+    <div class="gameOverTitle">TRAINING COMPLETE</div>
+    <div class="finalScoreText">SCORE: <span id="finalScore">0</span></div>
+
+    <div class="dashboard-tabs">
+      <button class="tab-btn active" onclick="switchTab('leaderboard')">LEADERBOARD</button>
+      <button class="tab-btn" onclick="switchTab('history')">MY HISTORY</button>
+      <button class="tab-btn" onclick="switchTab('achievements')">ACHIEVEMENTS</button>
+    </div>
+
+    <div class="dashboard-content">
+      <div id="leaderboard-panel" class="panel active">
+        <table class="stats-table">
+          <thead>
+            <tr><th>Rank</th><th>Player</th><th>Score</th><th>Accuracy</th><th>Diff</th></tr>
+          </thead>
+          <tbody id="leaderboard-rows">
+            <tr><td colspan="5">Waiting for game completion...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="history-panel" class="panel">
+        <table class="stats-table">
+          <thead>
+            <tr><th>Date</th><th>Score</th><th>Accuracy</th><th>Diff</th></tr>
+          </thead>
+          <tbody id="history-rows">
+            <tr><td colspan="4">No history yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="achievements-panel" class="panel">
+        <div class="achievements-grid" id="achievements-box">
+          <div class="achievement-card"><div class="ach-title">Locked</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menuButtons">
+      <button class="menuBtn" onclick="restartGame()">PLAY AGAIN</button>
+      <button class="menuBtn" onclick="exitGame()">MAIN MENU</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
